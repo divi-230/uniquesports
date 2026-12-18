@@ -1093,3 +1093,89 @@ const INDIAN_STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chh
 document.querySelectorAll('select[name="state"]').forEach(select => {
     select.innerHTML = '<option value="">Select state</option>' + INDIAN_STATES.map(name => `<option value="${name}">${name}</option>`).join("");
 });
+
+// Automatically find city and state from Indian PIN code
+function setupPostalLookup(formId, messageId) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+
+    const postalInput = form.elements.namedItem("postalCode");
+    const cityInput = form.elements.namedItem("city");
+    const stateInput = form.elements.namedItem("state");
+    const message = document.getElementById(messageId);
+
+    if (!postalInput || !cityInput || !stateInput) return;
+
+    let controller = null;
+
+    postalInput.addEventListener("input", async () => {
+        const pin = postalInput.value.trim();
+
+        if (controller) controller.abort();
+
+        cityInput.value = "";
+        stateInput.value = "";
+
+        if (!/^[1-9][0-9]{5}$/.test(pin)) {
+            if (message) message.textContent = "";
+            return;
+        }
+
+        controller = new AbortController();
+        const currentController = controller;
+
+        if (message) message.textContent = "Finding location...";
+
+        try {
+            const response = await fetch(
+                `https://api.postalpincode.in/pincode/${pin}`,
+                { signal: currentController.signal }
+            );
+
+            if (!response.ok) {
+                throw new Error("Lookup failed");
+            }
+
+            const data = await response.json();
+
+            const result = data[0];
+
+            if (result.Status !== "Success" ||
+                !result.PostOffice?.length) {
+                if (message) message.textContent = "Invalid PIN code";
+                return;
+            }
+
+            const location = result.PostOffice[0];
+
+            cityInput.value = location.District || "";
+
+            if (stateInput.tagName === "SELECT") {
+                const option = [...stateInput.options].find(
+                    item => item.value.toLowerCase() ===
+                        location.State.toLowerCase()
+                );
+
+                stateInput.value = option ? option.value : "";
+            } else {
+                stateInput.value = location.State || "";
+            }
+
+            if (message) {
+                message.textContent =
+                    `Location found: ${location.District}, ${location.State}`;
+            }
+
+        } catch (error) {
+            if (error.name === "AbortError") return;
+
+            if (message) {
+                message.textContent =
+                    "Unable to fetch location. Enter manually.";
+            }
+        }
+    });
+}
+
+setupPostalLookup("checkout-form", "checkout-pin-message");
+setupPostalLookup("customer-profile-form", "profile-pin-message");
