@@ -23,6 +23,6 @@ services:
       DATABASE_USERNAME: root
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:-localdev}
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - "${APP_PORT:-8081}:8080"
 volumes:
   unique-sports-data:
