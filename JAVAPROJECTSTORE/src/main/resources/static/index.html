@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f5fb">
+    <title>Unique Sports — Built for the crease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=admin-headlines-1">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Unique Sports home"><span
+                class="brand-mark">U<span>.</span></span><span>unique<span class="brand-light">sports</span></span></a>
+        <nav><a href="#orders">Orders</a><a href="#contact">Contact Us</a></nav>
+        <div class="header-actions">
+            <button type="button" class="account-button" id="account-button">Sign in</button>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"
+                aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span
+                    class="theme-label">Dark mode</span></button>
+            <a class="cart-button" href="#bag" aria-label="Open shopping bag">Bag <span id="cart-count">0</span><span
+                    class="bag-icon">⌑</span></a>
+        </div>
+    </header>
+
+    <main>
+        <div id="home-view">
+            <div id="shop">
+                <section class="hero">
+                    <div class="hero-copy">
+                        <div class="eyebrow"><span class="eyebrow-line"></span> FOR THE LOVE OF THE GAME</div>
+                        <h1>Own your<br>next <em>innings.</em></h1>
+                        <p>Thoughtful cricket essentials for the early-morning net, the last-over finish, and everything
+                            in between.</p>
+                        <a class="button button-dark" href="#collection">Explore the collection <span>↘</span></a>
+                        <div class="hero-note"><span class="note-stars">★★★★★</span> Gear up. Show up. Play your game.
+                        </div>
+                    </div>
+                    <div class="hero-art">
+                        <img src="/images/virat-kohli-owner-provided.jpeg"
+                            alt="Virat Kohli in India's blue cricket kit">
+                    </div>
+                    <div class="hero-bottom"><span>DESIGNED FOR THE CREASE</span><span>SCROLL TO EXPLORE ↓</span></div>
+                </section>
+
+                <section class="shop-section" id="collection">
+                    <div class="section-heading">
+                        <div>
+                            <div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div>
+                            <h2>Find your <em>edge.</em></h2>
+                        </div>
+                        <p>Hand-picked essentials. No noise,<br>just gear you can count on.</p>
+                    </div>
+                    <div class="category-row" id="category-filters"></div>
+                    <div class="collection-tools">
+                        <span class="results-count" id="results-count"></span>
+                        <label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search"
+                                type="search" placeholder="Search cricket gear"
+                                aria-label="Search cricket gear"></label>
+                    </div>
+                    <div class="product-grid" id="product-grid">
+                        <div class="loading">Getting the kit ready…</div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="welcome-banner">
+                <div class="welcome-icon">✳</div>
+                <div><span class="eyebrow">A LITTLE SOMETHING FOR YOUR FIRST ORDER</span>
+                    <h2>New to the team? <em>Save 10%.</em></h2>
+                    <p>Use <strong>WELCOME10</strong> at checkout. First order only.</p>
+                </div>
+                <a href="#collection" class="text-link">Find your gear <span>↗</span></a>
+            </section>
+
+            <section class="promise-row">
+                <div><span>01</span><strong>Gear that goes the distance</strong>
+                    <p>Picked for quality, comfort, and the long game.</p>
+                </div>
+                <div><span>02</span><strong>Your order, your way</strong>
+                    <p>Pay by UPI, card, or when it reaches your door.</p>
+                </div>
+                <div><span>03</span><strong>Here for the whole innings</strong>
+                    <p>Need to cancel? Your order updates automatically.</p>
+                </div>
+            </section>
+
+            <section class="contact-section" id="contact">
+                <div class="contact-intro">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> WE’RE HERE TO HELP</div>
+                    <h2>Contact <em>us.</em></h2>
+                    <p>Questions about your kit or an order? Contact our team using the details below.</p>
+                </div>
+                <div class="contact-methods">
+                    <div class="contact-method-row">
+                        <span>PHONE</span>
+                        <div class="contact-method-values">
+                            <a href="tel:+918126344525">+91 81263 44525</a>
+                            <a href="tel:+916398539529">+91 63985 39529</a>
+                        </div>
+                    </div>
+                    <div class="contact-method-row">
+                        <span>EMAIL</span>
+                        <div class="contact-method-values">
+                            <a href="mailto:suyash.gahtori@gmail.com">suyash.gahtori@gmail.com</a>
+                            <a href="mailto:divi467base@gmail.com">divi467base@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="page-view bag-view" id="bag-view" hidden>
+            <a class="back-link" id="bag-back-link" href="#collection">← Continue shopping</a>
+            <div class="page-heading" id="bag-heading">
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR KIT</div>
+                <h1>Your bag <em id="bag-count"></em></h1>
+                <p>Review your gear, add a first-order coupon, and check out when you’re ready.</p>
+            </div>
+            <div class="bag-layout" id="bag-layout">
+                <div class="bag-items" id="bag-items"></div>
+                <aside class="checkout-card">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> ORDER SUMMARY</div>
+                    <h2>Make it official.</h2>
+                    <div class="coupon-box">
+                        <label for="coupon-code">Coupon code</label>
+                        <div class="coupon-entry"><input id="coupon-code" placeholder="WELCOME10"
+                                autocomplete="off"><button type="button" class="button button-outline"
+                                id="apply-coupon">Apply</button></div>
+                        <p class="coupon-message" id="coupon-message">WELCOME10 gives new customers 10% off.</p>
+                    </div>
+                    <div class="summary-lines">
+                        <div><span>Subtotal</span><span id="bag-subtotal">₹0</span></div>
+                        <div><span>Discount</span><span id="bag-discount">− ₹0</span></div>
+                        <div class="summary-total"><strong>Total</strong><strong id="bag-total">₹0</strong></div>
+                    </div>
+                    <form id="checkout-form">
+                        <div class="checkout-auth-gate" id="checkout-auth-gate">
+                            <strong>Sign in before checkout</strong>
+                            <p>Create a customer account or sign in to place your order and track it later.</p>
+                            <button class="button button-dark" type="button" id="checkout-signin-button">Sign in /
+                                create account <span>→</span></button>
+                        </div>
+                        <div id="checkout-fields" hidden>
+                            <label>Your name<input name="customerName" required autocomplete="name" readonly></label>
+                            <label>Email address<input name="customerEmail" type="email" required autocomplete="email"
+                                    readonly></label>
+                            <label>Phone number<input name="customerPhone" type="tel" required inputmode="numeric" maxlength="14" pattern="(\+91[\s\-]?)?[6-9][0-9]{4}[\s\-]?[0-9]{5}" title="Enter a valid 10-digit mobile number, e.g. 98765 43210" placeholder="98765 43210"></label>
+<div class="checkout-address-heading">DELIVERY ADDRESS</div>
+<label>House / Flat no., street, area<input name="deliveryAddress" required minlength="10" autocomplete="street-address" maxlength="500" placeholder="e.g. 12, Gandhi Nagar, Near City Mall"></label>
+<div class="checkout-address-grid">
+    <label>City<input name="city" required autocomplete="address-level2" maxlength="120" pattern="[A-Za-z .'\-]{2,}" title="Enter a valid city name (letters only)"></label>
+    <label>State<select name="state" required></select></label>
+    <label>PIN code<input name="postalCode" required inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" title="Enter a valid 6-digit PIN code" placeholder="281001"></label>
+    <label>Country<input name="country" required autocomplete="country-name" value="India" maxlength="80"></label>
+</div>
+                            </div>
+                            <label>Payment method<select name="paymentMethod" required>
+                                    <option value="UPI">UPI</option>
+                                    <option value="CREDIT_CARD">Credit card</option>
+                                    <option value="DEBIT_CARD">Debit card</option>
+                                    <option value="CASH_ON_DELIVERY">Cash on delivery</option>
+                                </select></label>
+                            <p class="payment-note">Payment choice is recorded for this project; card details are not
+                                collected and payments are not processed.</p>
+                            <button class="button button-dark submit-button" type="submit" id="place-order">Place order
+                                <span>→</span></button>
+                            <p class="form-message" id="form-message" role="status"></p>
+                        </div>
+                    </form>
+                </aside>
+            </div>
+            <section class="checkout-success" id="checkout-success" hidden role="status" aria-live="polite">
+                <div class="checkout-success-heading">
+                    <span class="checkout-success-mark" aria-hidden="true">✓</span>
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-line"></span> ORDER PLACED</div>
+                        <h2>Thank you for shopping with us.</h2>
+                        <p>Please visit again.</p>
+                    </div>
+                </div>
+                <p class="checkout-success-order" id="checkout-success-order"></p>
+                <div class="checkout-success-list">
+                    <h3>Items in your order</h3>
+                    <div id="checkout-success-items"></div>
+                    <div class="checkout-success-total"><span>Order total</span><strong
+                            id="checkout-success-total"></strong></div>
+                </div>
+                <p class="checkout-success-followup">You can check your order later from the Orders section in your
+                    profile.</p>
+                <p class="checkout-success-refresh-message" id="checkout-success-refresh-message" hidden></p>
+                <a class="button button-dark" href="#collection">Continue shopping <span>→</span></a>
+            </section>
+        </section>
+
+        <section class="page-view profile-view" id="profile-view" hidden>
+            <a class="back-link" href="#collection">← Continue shopping</a>
+            <div class="page-heading">
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT</div>
+                <h1>Customer <em>profile.</em></h1>
+                <p>Keep your contact and delivery details up to date for checkout.</p>
+            </div>
+            <div class="profile-auth-gate orders-empty" id="profile-auth-gate" hidden>
+                <h2>Sign in to view your profile.</h2>
+                <p>Your profile and order history are available after customer sign-in.</p>
+                <button class="button button-dark" type="button" data-open-auth="customer">Customer sign in
+                    <span>→</span></button>
+            </div>
+            <div class="profile-layout" id="profile-content" hidden>
+                <form class="profile-card" id="customer-profile-form">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL DETAILS</div>
+                    <label>Full name<input name="name" required autocomplete="name" maxlength="120"></label>
+                    <label>Email address<input name="email" type="email" readonly autocomplete="email"></label>
+                    <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40"
+                            placeholder="Add your phone number"></label>
+                    <div class="checkout-address-heading">DELIVERY ADDRESS</div>
+                    <label>Street address<input name="deliveryAddress" autocomplete="street-address" maxlength="500"
+                            placeholder="Add your street address"></label>
+                    <div class="checkout-address-grid">
+                        <label>City<input name="city" autocomplete="address-level2" maxlength="120"></label>
+                        <label>State<input name="state" autocomplete="address-level1" maxlength="120"></label>
+                        <label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="20"></label>
+                        <label>Country<input name="country" autocomplete="country-name" maxlength="80"></label>
+                    </div>
+                    <p class="profile-message" id="profile-message" role="status"></p>
+                    <button class="button button-dark" type="submit" id="save-profile">Save profile
+                        <span>→</span></button>
+                </form>
+                <aside class="profile-orders-card">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> ORDER HISTORY</div>
+                    <h2>Your orders, all in one place.</h2>
+                    <p>See the items you have ordered, track approval status, or cancel an eligible order.</p>
+                    <a class="button button-dark" href="#orders">View my orders <span>→</span></a>
+                    <button class="auth-text-button" type="button" id="profile-logout">Sign out</button>
+                </aside>
+            </div>
+        </section>
+
+        <section class="page-view orders-view" id="orders-view" hidden>
+            <a class="back-link" href="#collection">← Continue shopping</a>
+            <div class="page-heading">
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT</div>
+                <h1>Your <em>orders.</em></h1>
+                <p>Keep track of your cricket kit and manage recent orders.</p>
+            </div>
+            <p class="orders-refresh-message" id="orders-refresh-message" role="status"></p>
+            <div id="orders-list"></div>
+        </section>
+
+        <section class="page-view product-view" id="product-view" hidden>
+            <a class="back-link" href="#collection">← Back to the collection</a>
+            <div id="product-detail-content"></div>
+        </section>
+
+        <section class="page-view admin-view" id="admin-view" hidden>
+            <div class="admin-shell">
+                <header class="admin-topbar">
+                    <a class="admin-brand" href="#collection"><span>U.</span> UNIQUE SPORTS <small>CONTROL
+                            ROOM</small></a>
+                    <span class="admin-secure-label"><span></span> PRIVATE ADMIN AREA</span>
+                </header>
+                <section class="admin-dashboard" id="admin-dashboard" hidden>
+                    <div class="admin-dashboard-head">
+                        <div class="admin-title-block">
+                            <div class="admin-kicker">STORE OVERVIEW</div>
+                            <h1>Orders <em>desk.</em></h1>
+                            <p>Customer information is private to this signed-in session.</p>
+                        </div>
+                        <div class="admin-dashboard-actions"><button type="button" class="admin-secondary-button"
+                                id="admin-refresh">Refresh orders ↻</button><button type="button"
+                                class="admin-logout-button" id="admin-logout">Sign out</button></div>
+                    </div>
+                    <div class="admin-stats">
+                        <article><span>ALL ORDERS</span><strong id="admin-total-orders">0</strong><small>Recent
+                                first</small></article>
+                        <article><span>NEEDS APPROVAL</span><strong id="admin-pending-orders">0</strong><small>Awaiting
+                                your review</small></article>
+                        <article><span>ORDER VALUE</span><strong id="admin-order-value">₹0</strong><small>Excludes
+                                cancelled orders</small></article>
+                    </div>
+                    <div class="admin-orders-heading">
+                        <div>
+                            <div class="admin-kicker">CUSTOMER ORDERS</div>
+                            <h2>Order queue</h2>
+                        </div><span id="admin-order-count">0 orders</span>
+                    </div>
+                    <p class="admin-orders-message" id="admin-orders-message" role="status"></p>
+                    <div class="admin-orders-list" id="admin-orders-list"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer><a class="brand" href="#"><span class="brand-mark">U<span>.</span></span><span>unique<span
+                    class="brand-light">sports</span></span></a><a href="#shop">Back to top ↑</a></footer>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="auth-overlay" id="auth-overlay" hidden>
+        <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">×</button>
+            <div class="eyebrow"><span class="eyebrow-line"></span> UNIQUE SPORTS ACCOUNT</div>
+            <h2 id="auth-title">Welcome to the team.</h2>
+            <p class="auth-intro">Sign in any time. A customer account is required before checkout.</p>
+            <div class="auth-role-switch" id="auth-role-switch" role="tablist" aria-label="Choose account type">
+                <button type="button" class="active" data-auth-role="customer" role="tab"
+                    aria-selected="true">Customer</button>
+                <button type="button" data-auth-role="admin" role="tab" aria-selected="false">Admin</button>
+            </div>
+            <div id="customer-auth-panel">
+                <div class="auth-mode-switch" role="tablist" aria-label="Customer sign-in options">
+                    <button type="button" class="active" data-auth-mode="login" role="tab" aria-selected="true">Sign
+                        in</button>
+                    <button type="button" data-auth-mode="register" role="tab" aria-selected="false">Create
+                        account</button>
+                </div>
+                <form id="customer-login-form" class="auth-form">
+                    <label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+                    <label>Password<input name="password" type="password" required autocomplete="current-password"
+                            maxlength="1024"></label>
+                    <p class="auth-message" id="customer-login-message" role="status"></p>
+                    <button class="button button-dark" type="submit">Sign in <span>→</span></button>
+                </form>
+                <form id="customer-register-form" class="auth-form" hidden>
+                    <label>Your name<input name="name" required autocomplete="name" maxlength="120"></label>
+                    <label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+                    <label>Password<input name="password" type="password" required autocomplete="new-password"
+                            minlength="8" maxlength="1024"></label>
+                    <p class="auth-message" id="customer-register-message" role="status"></p>
+                    <button class="button button-dark" type="submit">Create account <span>→</span></button>
+                </form>
+            </div>
+            <form id="admin-login-form" class="auth-form" hidden>
+                <label>Email or phone<input name="identifier" required autocomplete="username" maxlength="320"
+                        placeholder="Admin email or phone"></label>
+                <label>Password<input name="password" type="password" required autocomplete="current-password"
+                        maxlength="1024"></label>
+                <p class="auth-message" id="admin-login-message" role="status"></p>
+                <button class="button button-dark" type="submit" id="admin-login-submit">Open admin orders
+                    <span>→</span></button>
+            </form>
+        </section>
+    </div>
+    <script src="/app.js?v=browser-shared-session-1"></script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: unique_sports
+      MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD:-localdev}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - unique-sports-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "sh", "-c", "mysqladmin ping -h localhost -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:mysql://mysql:3306/unique_sports?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-localdev}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+volumes:
+  unique-sports-data:
